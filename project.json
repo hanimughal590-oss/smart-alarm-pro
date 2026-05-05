@@ -1,0 +1,23 @@
+{
+  "overview": "Smart Alarm Pro is a modern mobile-first alarm manager web app with multiple alarms, custom tones, snooze, daily reminders, and motivational quotes. Features a clean dark-mode Android-style UI with ad placeholders.",
+  "features": [
+    "Multiple alarms with create, edit, delete, and enable/disable",
+    "Custom alarm tone selection with audio preview",
+    "Snooze option per alarm",
+    "Daily reminders and repeat scheduling",
+    "Motivational quotes displayed on alarm trigger",
+    "Dark mode default with toggle",
+    "Favorites tab for alarm presets",
+    "Banner and interstitial ad placeholders"
+  ],
+  "category": "productivity",
+  "tags": [
+    "alarm",
+    "productivity",
+    "mobile",
+    "dark-mode",
+    "reminders",
+    "android-style"
+  ],
+  "last_updated": "2026-04-24T07:08:21.612Z"
+}

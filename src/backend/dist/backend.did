@@ -1,0 +1,46 @@
+type Timestamp = int;
+type Result_1 = 
+ variant {
+   err: text;
+   ok: nat;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok;
+ };
+type AlarmPreset = 
+ record {
+   createdAt: Timestamp;
+   enabled: bool;
+   hour: nat;
+   id: text;
+   minute: nat;
+   name: text;
+   repeatDays: vec bool;
+   snoozeCount: nat;
+   toneId: text;
+ };
+type Alarm = 
+ record {
+   createdAt: Timestamp;
+   enabled: bool;
+   hour: nat;
+   id: nat;
+   minute: nat;
+   name: text;
+   repeatDays: vec bool;
+   snoozeCount: nat;
+   toneId: text;
+ };
+service : {
+  createAlarm: (name: text, hour: nat, minute: nat, repeatDays: vec bool,
+   toneId: text) -> (Result_1);
+  deleteAlarm: (id: nat) -> (Result);
+  deleteFavoriteAlarm: (id: text) -> (Result);
+  getAlarms: () -> (vec Alarm) query;
+  getFavoriteAlarms: () -> (vec AlarmPreset) query;
+  saveFavoriteAlarm: (preset: AlarmPreset) -> (Result);
+  toggleAlarm: (id: nat) -> (Result);
+  updateAlarm: (alarm: Alarm) -> (Result);
+}

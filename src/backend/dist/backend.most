@@ -1,0 +1,91 @@
+// Version: 1.0.0
+type AlarmPreset__371393796 =
+  {
+    createdAt : Timestamp__73120171;
+    enabled : Bool;
+    hour : Nat;
+    id : Text;
+    minute : Nat;
+    name : Text;
+    repeatDays : [Bool];
+    snoozeCount : Nat;
+    toneId : Text
+  };
+type Alarm__441427800 =
+  {
+    createdAt : Timestamp__73120171;
+    enabled : Bool;
+    hour : Nat;
+    id : Nat;
+    minute : Nat;
+    name : Text;
+    repeatDays : [Bool];
+    snoozeCount : Nat;
+    toneId : Text
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type FavoriteItem__872992552 =
+  {
+    category : Text;
+    contentType : Text;
+    id : Nat;
+    text : Text;
+    timestamp : Timestamp__780458741
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Timestamp__301639476 = Int;
+type Timestamp__73120171 = Timestamp__301639476;
+type Timestamp__780458741 = Timestamp__301639476;
+type UserId__158757552 = Principal;
+type UserId__683618469 = UserId__158757552;
+actor {
+  stable var alarmNextIds :
+    {
+      var root : Node__46230540<UserId__683618469, Nat>;
+      var size : Nat__490723111
+    };
+  stable var alarmsPresetsStore :
+    {
+      var root :
+        Node__46230540<UserId__683618469,
+                        List__415060402<AlarmPreset__371393796>>;
+      var size : Nat__490723111
+    };
+  stable var alarmsStore :
+    {
+      var root :
+        Node__46230540<UserId__683618469, List__415060402<Alarm__441427800>>;
+      var size : Nat__490723111
+    };
+  stable var favoritesStore :
+    {
+      var root :
+        Node__46230540<UserId__158757552,
+                        List__415060402<FavoriteItem__872992552>>;
+      var size : Nat__490723111
+    };
+  stable var nextIds :
+    {
+      var root : Node__46230540<UserId__158757552, Nat>;
+      var size : Nat__490723111
+    };
+  stable var settingsStore :
+    {
+      var root : Node__46230540<UserId__158757552, Bool>;
+      var size : Nat__490723111
+    }
+};
